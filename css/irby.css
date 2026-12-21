@@ -1,0 +1,34 @@
+/* Only for the Irby page */
+/* The whole page is black, so the headings and the title hover are gold */
+
+/* Before and after: the old card is small, the new one is big */
+.before-after { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.before-after figure { margin: 0; }
+.before-after img { border-radius: var(--round); }
+.before-after figcaption { margin-top: .8rem; font: 700 clamp(1.1rem, 1.5vw, 1.5rem)/1.2 var(--headline); }
+
+/* Out in the world: the sign beside the shirt, the same height */
+.out { padding-bottom: clamp(5rem, 10vw, 10rem); }
+.sign-polo { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap); }
+.sign-polo img { height: 100%; object-fit: cover; border-radius: var(--round); }
+.sign-polo img:last-child { object-position: 30% 50%; }
+
+/* Early ideas: three white cards the same height */
+.ideas { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.ideas img { aspect-ratio: 4 / 3; object-fit: contain; padding: 8%; background: #fff; border-radius: var(--round); }
+
+/* Inside the logo: the logo on the left, three notes on the right */
+.inside { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+.inside .heading { color: var(--main); }
+.notes { margin: clamp(1.5rem, 3vw, 2.5rem) 0 0; }
+.notes div { padding: 1.1rem 0; border-top: 1px solid rgb(243 239 230 / .2); }
+.notes dt { font: 700 clamp(1.15rem, 1.6vw, 1.6rem)/1.2 var(--headline); color: var(--main); }
+.notes dd { margin: .35rem 0 0; font-size: clamp(1.05rem, 1.3vw, 1.3rem); text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .inside { grid-template-columns: 1fr; }
+  .inside img { max-width: 70%; }
+  .ideas { grid-template-columns: 1fr; }
+  .before-after, .sign-polo { grid-template-columns: 1fr; }
+  .sign-polo img:last-child { aspect-ratio: 4 / 3; }
+}

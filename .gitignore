@@ -1,0 +1,4 @@
+# Files that stay on this Mac and never go on GitHub
+.DS_Store
+.claude/
+assets/resume/

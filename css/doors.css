@@ -1,0 +1,95 @@
+/* Only for the Doors page. The app's colors: teal #5fd0ea, purple #a040f0, near-black #0e0f15 */
+
+/* Headings are teal while the page is dark, and purple (set in the page's <body>) once it turns cream */
+:root[data-tone="night"] main > * { --main: #5fd0ea; }
+.part .heading { transition: color .5s; }
+.app-icon, .lineup, .stage, .glow { background: #10123a url("../assets/images/doors/icon-background.jpg") center / cover; }
+
+/* 1. Title: on hover it fills with the icon's colors */
+.intro h1 .line-main { padding: 0 .06em .12em 0; background: linear-gradient(100deg, #5fd0ea 5%, #4a7dff 50%, #b04cff 95%); -webkit-background-clip: text; background-clip: text; }
+.title-row:hover .line-main { color: transparent; }
+@media (hover: none) { .intro h1 .line-main { color: transparent; } }
+.app-icon { flex: none; width: clamp(9rem, 17vw, 22rem); aspect-ratio: 1; border-radius: 27%; overflow: hidden; background-size: 104%; }
+.wave { display: block; width: 100%; height: 100%; }
+
+/* 2. Phones */
+.phone { border-radius: 11% / 5.1%; box-shadow: 0 0 0 clamp(4px, .5vw, 8px) #08090d, 0 0 0 calc(clamp(4px, .5vw, 8px) + 1px) #3b3f52, 0 2.5rem 4rem -1rem rgb(0 0 0 / .7); }
+.lineup { display: flex; justify-content: center; align-items: flex-start; gap: 5%; height: clamp(20rem, 50vw, 60rem); padding-top: 6%; overflow: hidden; border-radius: var(--round); background-size: 125%; }
+main .lineup img { width: 24%; }
+.lineup img:nth-child(2) { margin-top: -2.5%; }
+.lineup img:nth-child(odd) { margin-top: 5%; }
+
+/* 3. The app you can tap through */
+.try { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 7rem); align-items: center; }
+.try-words { display: grid; justify-items: start; gap: 1.5rem; }
+.try-words .heading, .loud .heading { color: var(--main); }
+.try-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+.try-say { min-height: 4.2em; max-width: 22em; font-size: clamp(1.2rem, 1.75vw, 1.75rem); line-height: 1.4; text-wrap: pretty; }
+.app { position: relative; justify-self: center; width: min(100%, 22rem); aspect-ratio: 663 / 1435; overflow: hidden; background: #0e0f15; }
+.app-screen { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.app-screen.on { opacity: 1; visibility: visible; }
+.spot { position: absolute; border-radius: 99px; transition: background-color .2s; }
+.spot.wide { border-radius: 1rem; }
+.spot:hover { background: rgb(255 255 255 / .12); }
+.spot:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+/* a soft ring shows the next thing to tap */
+.spot.hint::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 2px #bff3ff; animation: ring 2.2s ease-out infinite; }
+@keyframes ring { from { opacity: .9; transform: none; } 70%, to { opacity: 0; transform: scale(1.06, 1.18); } }
+.spot.wide.hint::after { animation-name: ring-wide; }
+@keyframes ring-wide { from { opacity: .9; transform: none; } 70%, to { opacity: 0; transform: scale(1.05); } }
+
+/* 4. The big sound wave */
+.loud { padding-bottom: clamp(5rem, 10vw, 10rem); }
+.stage { height: clamp(16rem, 36vw, 40rem); margin: 0 calc(var(--pad) * -1); background-size: 112% 170%; }
+
+/* 5. What people said, and what I did about it */
+.heard { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem clamp(1.5rem, 3vw, 3.5rem); }
+.heard > div { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: .9rem; align-content: start; }
+.heard-big { font: 800 clamp(2.8rem, 5.6vw, 5.5rem)/1 var(--headline); letter-spacing: -.04em; color: var(--main); align-self: end; }
+.heard-quote { font-size: clamp(1.5rem, 2.1vw, 2.2rem); line-height: 1.12; letter-spacing: -.02em; }
+.heard p { text-wrap: pretty; }
+.heard p:not(.heard-big) { font-size: clamp(1.1rem, 1.35vw, 1.35rem); }
+.heard p:nth-child(3) { font-weight: 600; }
+/* every close-up sits in a dark box of the same size */
+main .heard img { margin-top: 1rem; aspect-ratio: 4 / 3; padding: 4%; object-fit: contain; border-radius: var(--round); background: #111217; }
+
+/* 6. Comparison table, drawn with the icon's bars: tall = yes, short = partly, dot = couldn't find it */
+.levels { position: relative; overflow-x: auto; }
+.levels table { width: 100%; min-width: 46rem; border-collapse: collapse; }
+.levels th { padding: .8rem 1rem .8rem 0; text-align: left; font-weight: 600; }
+.levels thead th, .levels td { width: 12.5%; padding-inline: 0; text-align: center; }
+.levels tbody tr { border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+.levels td { height: 4.4rem; padding: 0; }
+.levels i, .levels-key i { display: inline-block; vertical-align: middle; width: 9px; border-radius: 9px; background: color-mix(in srgb, var(--ink) 45%, transparent); }
+.y { height: 2.9rem; } .p { height: 1.35rem; } .n { height: 9px; opacity: .55; }
+.levels tr > :last-child { color: var(--main); font-weight: 800; }
+.levels tr > :last-child i { background: var(--main); }
+.levels-key { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-top: 1.5rem; }
+.levels-key span { display: flex; align-items: center; gap: .7rem; }
+.levels-key .y { height: 1.8rem; } .levels-key .p { height: 1rem; }
+
+/* 7. Sketch, wireframe, final */
+.steps figure .fit { position: relative; padding: 0; }
+main .steps .fit img { position: absolute; inset: 0; width: auto; height: 86%; margin: auto; mix-blend-mode: multiply; }
+main .steps .glow img { mix-blend-mode: normal; border-radius: 11% / 5.1%; box-shadow: 0 0 0 5px #08090d, 0 1.5rem 2.5rem -.5rem rgb(0 0 0 / .6); }
+.steps figure .glow { background: #10123a url("../assets/images/doors/icon-background.jpg") center / auto 150%; }
+
+.small-print { margin-top: 2rem; font-size: .85rem; color: color-mix(in srgb, var(--ink) 72%, transparent); }
+
+/* 8. Phones and small tablets */
+@media (max-width: 760px) {
+  .app-icon { width: 7rem; }
+  .intro h1 { font-size: 27vw; }
+  .lineup { height: 92vw; gap: 6%; padding-top: 9%; background-size: auto 130%; }
+  main .lineup img { width: 41%; }
+  .lineup img:nth-child(3) { display: none; }
+  .try { grid-template-columns: 1fr; }
+  .try-say { min-height: 3em; }
+  .app { width: min(82%, 20rem); }
+  .heard { grid-template-columns: 1fr; gap: 3.5rem; }
+  .heard > div { display: grid; grid-template-rows: none; grid-row: auto; }
+  main .heard img { aspect-ratio: auto; }
+  .levels { margin-right: calc(var(--pad) * -1); }
+  .levels tbody th, .levels thead td { position: sticky; left: 0; z-index: 1; width: 7.5rem; background: var(--bg); }
+}
+@media (prefers-reduced-motion: reduce) { .spot.hint::after { animation: none; } }

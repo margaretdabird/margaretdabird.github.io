@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-tone="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doors, Margaret Kennedy</title>
+  <meta name="description" content="Doors, a concert app: research, wireframes, app design and icon by Margaret Kennedy.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Outfit for headlines, Figtree for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Outfit:wght@500..900&display=swap">
+
+  <link rel="stylesheet" href="../css/style.css?v=60">
+  <link rel="stylesheet" href="../css/project.css?v=60">
+  <link rel="stylesheet" href="../css/doors.css?v=60">
+</head>
+<!-- The two project colors. Change them for each project page. -->
+<body style="--main: #5b36c9; --pop: #5fd0ea">
+  <a class="skip" href="#project">Skip to the project</a>
+
+  <!-- ========== TOP MENU ========== -->
+  <header class="site-header">
+    <a class="site-name" href="../index.html" aria-label="Margaret Kennedy, home"><span class="name-long">Margaret <span class="last">Kennedy</span></span><span class="name-short">M<span class="last">K</span></span></a>
+    <nav aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="linkedin linkedin-quiet" href="https://www.linkedin.com/in/margaret-kennedy-026b14327/" target="_blank" rel="noopener" aria-label="Margaret Kennedy on LinkedIn">
+      <span class="linkedin-words"><span>let’s get linked</span></span><span class="linkedin-in">in</span>
+    </a>
+  </header>
+
+  <main id="project">
+
+    <!-- ========== TITLE AND DETAILS ========== -->
+    <section class="intro" id="top" data-tone="night">
+      <div class="title-row">
+        <div>
+          <h1><span class="line-main">Doors</span></h1>
+          <p class="also">A concert app</p>
+        </div>
+        <!-- The app icon. js/doors.js draws the five bars and keeps them moving -->
+        <div class="app-icon"><canvas class="wave" data-bars="5" role="img" aria-label="Doors app icon: five white sound bars on blue, purple and teal"></canvas></div>
+      </div>
+      <div class="intro-row">
+        <dl class="details">
+          <div><dt>For</dt><dd>A user experience design class</dd></div>
+          <div><dt>What I did</dt><dd>Research, wireframes, app design, icon, prototype</dd></div>
+          <div><dt>When</dt><dd>2026</dd></div>
+        </dl>
+        <p class="intro-text">Concert posts love to leave things out, like the price, the start time, or where to park. Doors puts it all in one place, so you can decide and go.</p>
+      </div>
+      <div class="lineup">
+        <img class="phone" src="../assets/images/doors/app-home.jpg?v=2" width="663" height="1435" alt="Home screen with an upcoming Geese show for $68">
+        <img class="phone" src="../assets/images/doors/app-artist.jpg?v=2" width="663" height="1435" alt="Artist page for Geese with the date, parking, price and a Get Tickets button">
+        <img class="phone" src="../assets/images/doors/app-signin.jpg" width="663" height="1435" alt="Sign in screen with a singer on stage">
+      </div>
+    </section>
+
+    <!-- ========== TRY THE APP ========== -->
+    <!-- Each .spot is a see-through button over the picture. data-go says which screen it opens -->
+    <section class="part try" data-tone="night">
+      <div class="try-words">
+        <h2 class="heading">Go on, tap around</h2>
+        <p class="try-say" role="status">Start with Sign In. No password needed.</p>
+        <div class="try-buttons">
+          <button type="button" class="button try-again">Start over</button>
+          <a class="button" href="https://www.figma.com/proto/fPCAPtNyXc2PEzb7H3t6W4/DOORS---Prototype?node-id=1271-1223&amp;starting-point-node-id=1271%3A1223&amp;page-id=0%3A1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1" target="_blank" rel="noopener">Open in Figma</a>
+        </div>
+      </div>
+      <div class="phone app">
+        <div class="app-screen on" data-screen="signin"><img src="../assets/images/doors/app-signin.jpg" width="663" height="1435" alt="Sign in screen"><button type="button" class="spot hint" data-go="home" aria-label="Sign in" style="left:9%;top:75.7%;width:81.8%;height:5.8%"></button></div>
+        <div class="app-screen" data-screen="home"><img src="../assets/images/doors/app-home.jpg?v=2" width="663" height="1435" alt="Home screen"><button type="button" class="spot hint wide" data-go="artist" aria-label="Open the Geese show" style="left:7%;top:41.5%;width:75.4%;height:25.5%"></button><button type="button" class="spot" data-go="artist" aria-label="Open Geese" style="left:7%;top:75%;width:87.5%;height:7.9%"></button><button type="button" class="spot round" data-go="profile" aria-label="Open Sam’s profile" style="left:82%;top:6.2%;width:12.2%;height:5.8%"></button><button type="button" class="spot" data-go="profile" aria-label="Profile" style="left:80%;top:94%;width:13%;height:5.5%"></button></div>
+        <div class="app-screen" data-screen="artist"><img src="../assets/images/doors/app-artist.jpg?v=2" width="663" height="1435" alt="Artist page for Geese"><button type="button" class="spot round" data-go="home" aria-label="Back to home" style="left:4%;top:4.3%;width:12%;height:5.5%"></button><button type="button" class="spot hint" data-go="tickets" aria-label="Get tickets" style="left:37.4%;top:89.4%;width:57.3%;height:5.6%"></button></div>
+        <div class="app-screen" data-screen="profile"><img src="../assets/images/doors/app-profile.jpg" width="663" height="1435" alt="Sam’s profile"><button type="button" class="spot round" data-go="home" aria-label="Back to home" style="left:35%;top:10%;width:31.5%;height:14.5%"></button></div>
+      </div>
+    </section>
+
+    <!-- ========== SOUND WAVE ========== -->
+    <section class="part loud" data-tone="night">
+      <div class="part-words">
+        <h2 class="heading">Turn it up</h2>
+        <p>The app icon is five bars of sound. Give them some room and they start to play.</p>
+      </div>
+      <div class="stage"><canvas class="wave" role="img" aria-label="The five bars of the icon growing into a long sound wave that moves to a beat"></canvas></div>
+    </section>
+
+    <!-- ========== RESEARCH ========== -->
+    <section class="part" data-tone="cream">
+      <div class="part-words">
+        <h2 class="heading">Why people stay home</h2>
+        <p>I interviewed two people and got five survey responses. It’s a small group, but they had the same complaints, so I designed around those.</p>
+      </div>
+      <div class="heard">
+        <div><p class="heard-big">4 of 5</p><p>had skipped a show because of the ticket price.</p><p>So the price is on the home screen, before you tap anything.</p><img src="../assets/images/doors/close-card.jpg?v=2" loading="lazy" alt="Concert card: Geese, May 23 at The Anthem, $68"></div>
+        <div><p class="heard-big">3 of 5</p><p>had skipped one because of the venue or location.</p><p>So the venue and the cost of parking sit right under the band.</p><img src="../assets/images/doors/close-parking.jpg?v=2" loading="lazy" alt="May 23, parking as low as $15 at The Anthem"></div>
+        <div><p class="heard-big heard-quote">“It’s unclear about how to even get tickets.”</p><p>said one of my interviews.</p><p>So there’s one big button, with the price beside it.</p><img src="../assets/images/doors/close-price.jpg?v=2" loading="lazy" alt="Price $68 beside a Get Tickets button"></div>
+      </div>
+    </section>
+
+    <!-- ========== COMPARED WITH OTHER APPS ========== -->
+    <section class="part" data-tone="cream">
+      <div class="part-words">
+        <h2 class="heading">The other acts</h2>
+        <p>I compared Doors with the places people already look for shows. Small venues and shows added by fans were the gaps.</p>
+      </div>
+      <div class="levels" tabindex="0" role="region" aria-label="Comparison table">
+        <table>
+          <thead><tr><td></td><th scope="col">Bandsintown</th><th scope="col">Songkick</th><th scope="col">DICE</th><th scope="col">Ticketmaster</th><th scope="col">Social media</th><th scope="col">Doors</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Browse by area and date</th><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="p"></i><span class="visually-hidden">Partly</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td></tr>
+            <tr><th scope="row">Ticket links</th><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="p"></i><span class="visually-hidden">Partly</span></td><td><i class="p"></i><span class="visually-hidden">Partly</span></td><td><i class="p"></i><span class="visually-hidden">Partly</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td></tr>
+            <tr><th scope="row">Price up front</th><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="p"></i><span class="visually-hidden">Partly</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td></tr>
+            <tr><th scope="row">Music app links</th><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td></tr>
+            <tr><th scope="row">Small venues</th><td><i class="p"></i><span class="visually-hidden">Partly</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="p"></i><span class="visually-hidden">Partly</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="p"></i><span class="visually-hidden">Partly</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td></tr>
+            <tr><th scope="row">Shows added by fans</th><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="n"></i><span class="visually-hidden">Couldn’t find it</span></td><td><i class="y"></i><span class="visually-hidden">Yes</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="levels-key" aria-hidden="true"><span><i class="y"></i>Yes</span><span><i class="p"></i>Partly</span><span><i class="n"></i>Couldn’t find it</span></p>
+    </section>
+
+    <!-- ========== SKETCH TO SCREEN ========== -->
+    <section class="part" data-tone="cream">
+      <div class="part-words">
+        <h2 class="heading">From notebook to phone</h2>
+        <p>The artist page, three ways. The parking was there from the first sketch.</p>
+      </div>
+      <div class="three steps">
+        <figure><div class="photo"><img src="../assets/images/doors/sketch.jpg" loading="lazy" alt="Pen sketch of the artist page in a notebook"></div><figcaption>Sketch</figcaption></figure>
+        <figure><div class="fit"><img src="../assets/images/doors/wireframe.jpg" loading="lazy" alt="Gray and purple wireframe of the artist page"></div><figcaption>Wireframe</figcaption></figure>
+        <figure><div class="fit glow"><img src="../assets/images/doors/app-artist.jpg?v=2" loading="lazy" alt="Finished artist page for Geese"></div><figcaption>Final</figcaption></figure>
+      </div>
+      <p class="small-print">Navigation adapted from Aspen Travel App Exploration on Figma Community.</p>
+    </section>
+
+    <!-- ========== NEXT PROJECT ========== -->
+    <a class="next" href="logos.html">
+      <span class="next-words"><span>Next up</span><strong>Logos</strong></span>
+      <img src="../assets/images/projects/logos.jpg" loading="lazy" alt="">
+    </a>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="contact" id="contact" data-tone="deep">
+      <h2 class="contact-title">Need a plus one?</h2>
+      <p class="contact-lead">I’m looking for a design job or internship. I’ll get there before doors.</p>
+      <a class="email" href="mailto:kennedy.maggie72@gmail.com">kennedy.maggie72<wbr>@gmail.com</a>
+      <div class="contact-buttons">
+        <button type="button" class="button button-solid copy" data-copy="kennedy.maggie72@gmail.com">Copy email</button>
+        <a class="button" href="../about.html#resume">Resume</a>
+        <a class="linkedin linkedin-open" href="https://www.linkedin.com/in/margaret-kennedy-026b14327/" target="_blank" rel="noopener" aria-label="Margaret Kennedy on LinkedIn">
+          <span class="linkedin-words"><span>let’s get linked</span></span><span class="linkedin-in">in</span>
+        </a>
+        <span class="copy-status visually-hidden" role="status"></span>
+      </div>
+      <footer>
+        <span>© <span class="year">2026</span> Margaret Kennedy</span>
+        <span>Based in the Washington, DC metropolitan area</span>
+        <a class="arrow to-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="../js/site.js?v=60"></script>
+  <script src="../js/project.js?v=60"></script>
+  <script src="../js/doors.js?v=60"></script>
+</body>
+</html>

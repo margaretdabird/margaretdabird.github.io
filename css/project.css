@@ -1,0 +1,156 @@
+/* Project pages. Every project uses this file.
+   --main and --pop are the project's own colors, set on <body> in its page. */
+
+main { --gap: clamp(.6rem, 1.4vw, 1.4rem); --round: clamp(10px, 1.2vw, 20px); overflow-x: clip; }
+main img, main video { width: 100%; height: auto; }
+
+/* 1. Title and details */
+.intro { padding: clamp(6.5rem, 10vw, 10rem) var(--pad) 0; }
+.title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+.intro h1 { font: 800 clamp(2.9rem, 8.8vw, 12rem)/.9 var(--headline); letter-spacing: -.055em; margin-left: -.04em; }
+.intro h1 span { transition: color .4s; }
+.mark { position: relative; flex: none; width: clamp(9rem, 19vw, 26rem); }
+.mark-color { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
+/* hover: the title and the symbol turn the project colors together */
+.title-row:hover .line-main { color: var(--main); }
+.title-row:hover .line-pop { color: var(--pop); }
+.title-row:hover .mark-color { opacity: 1; }
+/* phones can't hover, so they always see the colors */
+@media (hover: none) {
+  .intro h1 { color: var(--main); }
+  .title-row:hover .line-pop { color: inherit; }
+  .mark-color { opacity: 1; }
+}
+.also { max-width: 34em; text-wrap: balance; margin-top: clamp(1.1rem, 2vw, 2rem); font: 600 clamp(1.15rem, 2vw, 2.1rem)/1.2 var(--headline); letter-spacing: -.02em; }
+.intro-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem clamp(2rem, 6vw, 7rem); margin: clamp(2rem, 4vw, 4rem) 0 clamp(2.5rem, 4.5vw, 4.5rem); }
+.details { margin: 0; }
+.details div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); }
+.details dt { font-weight: 600; }
+.details dd { margin: 0; }
+.intro-text { font-size: clamp(1.2rem, 1.75vw, 1.75rem); line-height: 1.4; text-wrap: pretty; }
+.lead { border-radius: var(--round); }
+
+/* 2. Every part: words first, then the work */
+.part { padding: clamp(5rem, 10vw, 10rem) var(--pad) 0; }
+.part[data-tone="blush"] { padding-bottom: clamp(1rem, 3vw, 3rem); }
+.part-words { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem clamp(2rem, 6vw, 7rem); align-items: end; margin-bottom: clamp(2rem, 4vw, 4rem); }
+.part-words .heading { color: var(--main); }
+.part-words p { font-size: clamp(1.1rem, 1.35vw, 1.35rem); text-wrap: pretty; max-width: 34em; }
+
+/* 3. Strategic plan: the cover beside a spread, then the rest */
+.plan { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--gap); }
+.plan img { grid-column: span 2; box-shadow: 0 1rem 2.5rem -1.2rem rgb(58 23 34 / .4); }
+.plan .plan-cover { grid-column: 1 / span 2; height: 100%; object-fit: cover; }
+.plan .plan-cover + img { grid-column: 3 / span 4; }
+
+/* 4. Carousel: one long strip, edge to edge */
+.strip { display: flex; margin: 0 calc(var(--pad) * -1) var(--gap); }
+.strip img { width: 20%; flex: none; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.three img, .quotes img { border-radius: var(--round); }
+
+/* 5. Testimonials: one big, four small */
+.quotes { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--gap); }
+.quotes img { height: 100%; object-fit: cover; }
+.quotes img:first-child { grid-row: span 2; }
+
+/* 6. Around campus: simple mockups */
+.campus { display: grid; grid-template-columns: 5fr 7fr; gap: var(--gap); }
+.scene { position: relative; overflow: hidden; border-radius: var(--round); }
+main .scene-pole { grid-row: span 2; height: 100%; min-height: 34rem; object-fit: cover; object-position: 47% 50%; }
+.scene-hall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3%; align-items: center; padding: 9% 3.5%; background: linear-gradient(#e7ddd0, #d9ccbc); }
+.scene-hall img, .sign img { box-shadow: 0 .15rem .3rem rgb(58 23 34 / .25), 0 1rem 1.6rem -.6rem rgb(58 23 34 / .4); }
+.scene-sign { display: grid; place-items: center; padding: 9% 5%; background: linear-gradient(160deg, #c9d3cd, #aebcb4); }
+.sign { width: min(62%, 34rem); padding: .6rem; border-radius: 8px; background: rgb(255 255 255 / .5); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .8), 0 1.2rem 2rem -1rem rgb(0 40 25 / .5); }
+
+/* 7. Orientation: big screen with small slides under it */
+.screen { padding: clamp(.5rem, 1vw, 1rem); background: #16201c; border-radius: var(--round); }
+.screen img { aspect-ratio: 1500 / 843; object-fit: cover; border-radius: calc(var(--round) / 2); }
+.slides { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); margin-top: var(--gap); }
+.slides button { border-radius: calc(var(--round) / 1.5); overflow: hidden; outline: 3px solid transparent; outline-offset: 3px; transition: outline-color .25s; }
+.slides button:hover, .slides button:focus-visible { outline-color: color-mix(in srgb, var(--main) 45%, transparent); }
+.slides button[aria-pressed="true"] { outline-color: var(--main); }
+
+/* 8. Web page in a browser window */
+.browser {  border-radius: var(--round); overflow: hidden; background: #fff; box-shadow: 0 2rem 4rem -2rem rgb(58 23 34 / .5), 0 0 0 1px rgb(58 23 34 / .1); }
+.browser-bar { display: flex; gap: .45rem; padding: .8rem 1rem; background: #ece4da; }
+.browser-bar i { width: .7rem; height: .7rem; border-radius: 50%; background: #c9b9ac; }
+.web { display: grid; grid-template-columns: 5fr 8fr; gap: 2rem clamp(2rem, 5vw, 6rem); align-items: start; }
+.web-words { position: sticky; top: 7rem; display: grid; gap: 1.25rem; }
+.web-words .heading { color: var(--main); }
+.web-words p { font-size: clamp(1.1rem, 1.35vw, 1.35rem); text-wrap: pretty; }
+
+/* 9. Reels and results */
+.reels { max-width: 70rem; margin-inline: auto; }
+.reels video { display: block; aspect-ratio: 9 / 16; object-fit: cover; border-radius: clamp(16px, 2vw, 32px); background: var(--main); }
+.results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem var(--gap); margin: clamp(2.5rem, 5vw, 5rem) 0 0; font-size: clamp(1.05rem, 1.3vw, 1.3rem); }
+.results strong { display: block; font: 800 clamp(2.8rem, 6vw, 6rem)/1 var(--headline); letter-spacing: -.04em; color: var(--main); }
+.results-note { margin-top: 1.5rem; font-size: .95rem; }
+.todo { padding: 0 .3em; border-radius: 6px; background: #ffe600; color: #1a1a1a; }   /* yellow = still needs you */
+
+/* Grids the St. Francis page added. Any project can use them. */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; }
+.pages img { box-shadow: 0 1rem 2.5rem -1.2rem rgb(58 23 34 / .4); }
+/* The square cover stands beside two stacked spreads */
+.pages { align-items: stretch; }
+.pages img { width: 100%; height: 100%; object-fit: cover; }
+.pages img:first-child { grid-row: span 2; }
+.rounded { margin-top: var(--gap); border-radius: var(--round); }
+.steps figure { margin: 0; }
+.steps figure div { display: grid; place-items: center; aspect-ratio: 4 / 5; padding: 14%; border-radius: var(--round); overflow: hidden; background: #fff; }
+.steps .photo { padding: 0; }
+main .steps img { border-radius: 0; }
+main .steps .photo img { height: 100%; object-fit: cover; object-position: top; }
+.steps figcaption { margin-top: .8rem; font-weight: 600; }
+.steps .grow img { transition: transform .5s var(--ease); }
+.steps .grow:hover img { transform: scale(1.45); }
+/* Two pictures in one: the second fades in over the first */
+.flip { position: relative; display: block; width: 100%; padding: 0; border: 0; overflow: hidden; border-radius: var(--round); cursor: default; }
+main .flip img { display: block; border-radius: 0; }
+.flip img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s; }
+.flip:focus-visible img + img, .flip.on img + img { opacity: 1; }
+@media (hover: hover) { .flip:hover img + img { opacity: 1; } }
+.promo { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+.promo img { height: 100%; object-fit: cover; border-radius: var(--round); }
+.promo img:nth-child(4) { aspect-ratio: 5 / 4; }
+.promo .wide { grid-column: span 2; height: 0; min-height: 100%; }
+.shelter { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap); }
+.shelter > img { height: 100%; aspect-ratio: 1.54; object-fit: cover; border-radius: var(--round); }
+.shelter .flip { grid-row: span 2; }
+.shelter .flip img { height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* 10. Next project */
+.next { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem clamp(2rem, 6vw, 7rem); margin: clamp(5rem, 10vw, 10rem) var(--pad) clamp(4rem, 8vw, 8rem); padding-top: clamp(2rem, 4vw, 4rem); border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); text-decoration: none; }
+.next-words span { display: block; font-weight: 600; margin-bottom: .5rem; }
+.next strong { font: 800 clamp(2.5rem, 5.6vw, 5.25rem)/.98 var(--headline); letter-spacing: -.04em; text-decoration: underline transparent .05em; text-underline-offset: .12em; transition: text-decoration-color .3s; }
+.next:hover strong { text-decoration-color: currentColor; }
+.next img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--round); }
+
+/* 11. Phones and small tablets */
+@media (max-width: 760px) {
+  .intro h1 { font-size: 14.4vw; }
+  .title-row { flex-direction: column-reverse; gap: 1.5rem; }
+  .mark { width: 6rem; }
+  .intro-row, .part-words, .campus, .next, .web { grid-template-columns: 1fr; }
+  .plan { grid-template-columns: 1fr 1fr; }
+  .plan .plan-cover { height: auto; }
+  .plan img, .plan .plan-cover, .plan .plan-cover + img { grid-column: 1 / -1; }
+  /* carousels and reels become rows you swipe */
+  .strip, .three { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .three { margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scroll-padding: var(--pad); }
+  .strip img { width: 78vw; scroll-snap-align: start; }
+  .three > * { flex: none; width: 74vw; scroll-snap-align: start; }
+  .two { grid-template-columns: 1fr; }
+  .pages img:first-child { grid-row: auto; }
+  .promo, .shelter { grid-template-columns: 1fr 1fr; }
+  .promo img:nth-child(1), .promo img:nth-child(4), .promo .wide, .shelter .flip { grid-column: 1 / -1; grid-row: auto; }
+  .promo .wide { height: auto; min-height: 0; }
+  .quotes { grid-template-columns: 1fr 1fr; }
+  .quotes img:first-child { grid-column: 1 / -1; grid-row: auto; }
+  main .scene-pole { min-height: 0; aspect-ratio: 4 / 5; }
+  .scene-hall { grid-template-columns: 1fr 1fr; gap: 1.5rem; padding: 2.5rem 2rem; }
+  .sign { width: 84%; }
+  .scene-sign { padding: 3rem 0; }
+  .web-words { position: static; }
+  .results { grid-template-columns: 1fr; }
+}

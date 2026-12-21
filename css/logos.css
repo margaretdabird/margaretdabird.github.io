@@ -1,0 +1,28 @@
+/* Only for the Logos page */
+.intro + .part { padding-top: clamp(2rem, 4vw, 4rem); }
+.logos { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-flow: dense; gap: clamp(1.5rem, 2.6vw, 2.8rem) var(--gap); margin: 0; padding: 0; list-style: none; }
+.logos li { display: flex; flex-direction: column; }
+.logos .wide { grid-column: span 2; }
+.logos p { margin-top: .7rem; font-weight: 600; }
+.logos p a { text-underline-offset: .25em; }
+.logos .todo { white-space: nowrap; }
+
+/* Plum at first. On hover the tile fades to the logo's own colors */
+.tile { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--round); background: color-mix(in srgb, #3a1722 6%, #fcf4ee); }
+.wide .tile { flex: 1; aspect-ratio: auto; }
+.tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .4s; }
+.tile-color { background: var(--back); opacity: 0; }
+.logos li:hover .tile-color, .logos li:focus-within .tile-color { opacity: 1; }
+
+/* Phones can't hover, so they always show the colors */
+@media (hover: none) {
+  .tile-color { opacity: 1; }
+  .hover-hint { display: none; }
+}
+@media (max-width: 760px) {
+  .logos { grid-template-columns: 1fr 1fr; }
+  .wide .tile { flex: none; aspect-ratio: 1800 / 660; }
+  .logos p { font-size: .95rem; line-height: 1.35; }
+}
+.tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(58 23 34 / .1); pointer-events: none; }   /* a faint edge, so pale logos don't vanish into the page */
+.logo-note { display: block; max-width: 30em; margin-top: .2rem; font-size: .9rem; font-weight: 400; line-height: 1.4; opacity: .8; }   /* a short note under a logo name */
